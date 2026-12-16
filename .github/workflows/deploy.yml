@@ -39,7 +39,11 @@ jobs:
       - name: Build Frontend
         run: |
           cd frontend
-          npm run build
+          if [ -n "${{ vars.VITE_API_BASE_URL }}" ]; then
+            VITE_API_BASE_URL="${{ vars.VITE_API_BASE_URL }}" npm run build
+          else
+            npm run build
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

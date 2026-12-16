@@ -12,6 +12,7 @@ import {
   FaCheckCircle
 } from 'react-icons/fa'
 import { PulseLoader } from 'react-spinners'
+import { handleImageError } from '../../../utils/imageFallback'
 import './index.css'
 
 const MyListings = () => {
@@ -146,6 +147,7 @@ const MyListings = () => {
                       src={item.image_url || item.imageUrl}
                       alt={item.title}
                       className="seller-item-thumb"
+                      onError={e => handleImageError(e, item.category)}
                     />
                   </td>
                   <td>

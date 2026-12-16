@@ -12,6 +12,7 @@ import {
   FaMapMarkerAlt
 } from 'react-icons/fa'
 import { formatCurrency } from '../../format'
+import { handleImageError } from '../../utils/imageFallback'
 import './index.css'
 
 const Cart = () => {
@@ -61,7 +62,12 @@ const Cart = () => {
         <div className="cart-items-list">
           {cartItems.map(item => (
             <div key={item.id} className="cart-item-row glass-card">
-              <img src={item.imageUrl} alt={item.title} className="cart-item-img" />
+              <img
+                src={item.imageUrl}
+                alt={item.title}
+                className="cart-item-img"
+                onError={e => handleImageError(e, item.category)}
+              />
 
               <div className="cart-item-details">
                 <Link to={`/listings/${item.listingId}`} className="cart-item-title">

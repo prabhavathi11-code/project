@@ -90,7 +90,10 @@ const Checkout = () => {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.detail || 'Could not place order. Please review details.')
+        const firstKey = Object.keys(data)[0]
+        const firstVal = firstKey ? data[firstKey] : null
+        const fieldMsg = Array.isArray(firstVal) ? firstVal[0] : firstVal
+        throw new Error(data.detail || fieldMsg || 'Could not place order. Please review details.')
       }
 
       // Checkpoint 7: Place Order gives 201, empties the cart, saves the meetup point, and opens the new order

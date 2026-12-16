@@ -95,7 +95,9 @@ export const UserProvider = ({ children }) => {
         throw new Error(data.detail)
       }
       const firstKey = Object.keys(data)[0]
-      throw new Error(firstKey ? `${firstKey}: ${data[firstKey]}` : 'Registration failed.')
+      const firstVal = firstKey ? data[firstKey] : null
+      const msg = Array.isArray(firstVal) ? firstVal[0] : firstVal
+      throw new Error(firstKey && msg ? `${firstKey}: ${msg}` : 'Registration failed.')
     }
 
     return data

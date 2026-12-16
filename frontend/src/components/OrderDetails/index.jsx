@@ -14,6 +14,7 @@ import {
   FaHome
 } from 'react-icons/fa'
 import { PulseLoader } from 'react-spinners'
+import { handleImageError } from '../../utils/imageFallback'
 import './index.css'
 
 const OrderDetails = () => {
@@ -155,7 +156,12 @@ const OrderDetails = () => {
             <div className="order-items-list">
               {(order.items || []).map(item => (
                 <div key={item.id} className="order-item-card">
-                  <img src={item.imageUrl} alt={item.title} className="order-item-thumb" />
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    className="order-item-thumb"
+                    onError={e => handleImageError(e, item.category)}
+                  />
 
                   <div className="order-item-info">
                     <h4 className="item-title">{item.title}</h4>

@@ -48,6 +48,7 @@ const Listings = () => {
 
   // Query State
   const initialCategory = searchParams.get('category') || 'All'
+  const initialSearch = searchParams.get('search') || ''
   const [selectedCategory, setSelectedCategory] = useState(initialCategory)
   const [selectedHostel, setSelectedHostel] = useState('All')
   const [selectedBranch, setSelectedBranch] = useState('All')
@@ -57,11 +58,21 @@ const Listings = () => {
 
   // Split Search Box: "what is being typed" vs "what was submitted"
   // Typing sends NO requests; pressing Enter or clicking Search sends exactly one request!
-  const [typedSearch, setTypedSearch] = useState('')
-  const [submittedSearch, setSubmittedSearch] = useState('')
+  const [typedSearch, setTypedSearch] = useState(initialSearch)
+  const [submittedSearch, setSubmittedSearch] = useState(initialSearch)
 
   // Page State
   const [page, setPage] = useState(1)
+
+  // Sync category and search query params when navigating from Home or Footer links
+  useEffect(() => {
+    const paramCat = searchParams.get('category') || 'All'
+    const paramSearch = searchParams.get('search') || ''
+    setSelectedCategory(paramCat)
+    setTypedSearch(paramSearch)
+    setSubmittedSearch(paramSearch)
+    setPage(1)
+  }, [searchParams])
 
 
   // Adding to cart animation feedback

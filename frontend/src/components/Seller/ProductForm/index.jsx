@@ -141,7 +141,10 @@ const ProductForm = () => {
 
       if (!response.ok) {
         const errData = await response.json()
-        throw new Error(errData.detail || 'Could not save listing.')
+        const firstKey = Object.keys(errData)[0]
+        const firstVal = firstKey ? errData[firstKey] : null
+        const fieldMsg = Array.isArray(firstVal) ? `${firstKey}: ${firstVal[0]}` : firstVal
+        throw new Error(errData.detail || fieldMsg || 'Could not save listing.')
       }
 
       navigate('/seller/listings')
